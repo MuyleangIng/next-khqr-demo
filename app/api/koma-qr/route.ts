@@ -1,5 +1,6 @@
 import { createKomaNext } from "koma-khqr/next";
+import type { NextRequest } from "next/server";
 
-const { qr } = createKomaNext();
-
-export const POST = qr;
+export function POST(req: NextRequest) {
+  return createKomaNext().qr(req);
+}
